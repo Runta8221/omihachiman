@@ -23,6 +23,7 @@ h1{font:800 42px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 .lead{text-wrap:balance;margin:4px 0 16px;color:var(--sub)}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.row img{flex:none}.row input{flex:1;font-size:16px;border-width:2px}.row input::placeholder{color:#8b8274}.row input:focus{border-color:var(--shu);outline:0}#scores .p{cursor:pointer}.row select{flex:none;padding:0 8px}
 .first{display:grid;text-align:left;padding:10px 14px;border:2px solid var(--kin);background:#fff6dc;margin-bottom:14px}.first b{font-size:17px}.first span{font-size:14px;font-weight:500;color:var(--sub)}
+.net{background:var(--ai);border-color:var(--ai);color:#fff}
 .tgl{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px;cursor:pointer}.tgl input{appearance:none;width:54px;height:32px;min-height:0;padding:0;border-radius:99px;border:0;background:#cfc6b4;position:relative;transition:background .15s;cursor:pointer}.tgl input::after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}.tgl input:checked{background:var(--shu)}.tgl input:checked::after{left:25px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.wide{width:100%;margin-bottom:8px}.big{min-height:54px;font-size:18px}
 @media(min-width:820px){.sheet{border-radius:22px;margin-bottom:24px;min-height:0;box-shadow:0 20px 60px #0006}#hero{height:280px}}
@@ -31,7 +32,8 @@ h1{font:800 42px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 <h1>近江八幡</h1><p class="lead">城を築き、道を通し、水田を押さえる陣取りゲーム</p>
 <button id="tut0" class="wide first"><b>はじめての人へ</b><span>4枚置いて覚えるチュートリアル</span></button>
 <button id="resume" class="wide big go" hidden>続きから</button>
-<p style="margin:0 0 6px;font-weight:700">遊ぶ人</p><div id="rows"></div>
+<button id="net" class="wide big net">みんなのスマホで遊ぶ</button><button id="back" class="wide" hidden></button>
+<p style="margin:14px 0 6px;font-weight:700">この1台を回して遊ぶ</p><div id="rows"></div>
 <div class="two"><button id="addP">＋ 人を追加</button><button id="addC">＋ CPUを追加</button></div>
 <div class="two"><label>長さ<select id="len" style="width:100%"><option value="0">短い</option><option value="1" selected>普通</option><option value="2">長い</option></select></label><label>順番<select id="order" style="width:100%"><option value="0">この順</option><option value="1">ランダム</option></select></label></div>
 <label class="tgl"><span>得点を最後まで隠す</span><input type="checkbox" id="hide"></label>
@@ -42,6 +44,8 @@ h1{font:800 42px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Se
 #game{height:100dvh;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}#scores{grid-row:1}#coach{grid-row:2}#board{grid-row:3}#side{grid-row:4}
 #coach{margin:0 8px 8px;padding:10px 14px;height:138px;background:#fff6dc;border-radius:14px;box-shadow:0 0 0 3px var(--kin);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:2px 10px}#cn{margin:0;font-size:13px;font-weight:700;color:#7a5600;align-self:center}#ct{margin:0;font-size:15px;font-weight:600;line-height:1.5;grid-row:2;grid-column:1/3;align-self:start;overflow:auto;max-height:100%}#cNext{grid-row:1;grid-column:2;margin:-2px -6px 2px 0}#cQuit{min-height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:var(--sub);font-size:14px;grid-row:1;grid-column:2}
 .tut #toast,.tut #help{display:none}@keyframes pl{50%{box-shadow:0 0 0 7px #e9b32a66}}[data-t=draw].tut #piles img,[data-t=place].tut #next,[data-t=hel].tut #chips button,[data-t=ok].tut #ok,[data-t=next].tut #cNext{outline:3px solid var(--kin);outline-offset:1px;animation:pl 1.3s infinite}[data-t=hel].tut #tok{border-radius:50%;outline:3px solid var(--kin)}
+#dNet{width:min(440px,94vw)}#dNet input:not([type=checkbox]){width:100%;font-size:17px;border-width:2px;min-height:50px;margin-top:4px}#dNet button:not(.row button){width:100%;margin-top:8px;min-height:50px}.or{margin:20px 0 4px;padding-top:16px;border-top:1px solid var(--line)}.jn{display:grid;grid-template-columns:1fr 110px;gap:8px}#dNet .jn button{margin-top:4px}#nErr{min-height:20px;margin:8px 0 0}.bad{color:var(--shu);font-weight:600;font-size:14px}#nRoom>.s{margin:0;text-align:center}#nNo{font:800 56px/1.1 sans-serif;letter-spacing:.12em;text-align:center;margin:0 0 4px;padding-left:.12em;font-variant-numeric:tabular-nums}#nList{margin:14px 0 4px}#nList .row{min-height:48px;margin:0;border-bottom:1px solid var(--line)}#nList span{flex:1;font-weight:600}#nList small{color:var(--sub)}#nSet .ln{display:flex;align-items:center;justify-content:space-between;margin-top:8px}#nSet .tgl{margin:4px 0 0}#nWait{text-align:center;color:var(--sub);margin:16px 0}#dNet .net,a{color:#1f4fb0}
+.p.off{opacity:.55}#chips .wd{max-width:none;flex:1}.pick.sb #hr{display:flex;order:2}.pick.sb #piles{display:none}#mNo{text-align:center;font-weight:700;margin:0 0 4px}
 #help{position:absolute;right:10px;top:10px;width:44px;padding:0;border-radius:50%;background:var(--washi);font-size:20px;box-shadow:0 4px 14px #0005}
 #dRule[open]{display:flex;flex-direction:column;width:min(540px,94vw);height:88dvh;padding:16px 18px;overflow:hidden}.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.rh h2{margin:0}#rTabs{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:4px;background:#efe7d5;border-radius:12px;padding:3px}#rTabs button{border:0;background:none;padding:0;border-radius:10px;font-size:15px;white-space:nowrap}#rTabs [aria-selected=true]{background:#fff;box-shadow:0 1px 4px #0003}#rBody{flex:1;overflow:auto;padding:10px 2px}#rBody>p:first-child{margin-top:4px}
 .mini{display:block;width:100%;border-radius:10px;background:var(--ai)}.ex{border-bottom:1px solid var(--line);padding-bottom:10px}.ex h3{display:flex;justify-content:space-between;align-items:baseline}.ex em{font:800 20px/1 sans-serif;color:var(--shu)}.ex p{margin:6px 0 0;font-size:15px}
@@ -86,9 +90,12 @@ dialog table{border-collapse:collapse;width:100%;font-size:14px}dialog th,dialog
 </section>
 <img id="fly" alt="" hidden>
 <dialog id="dRule"><div class="rh"><h2>遊び方</h2><button id="rTut">チュートリアル</button></div><div id="rTabs" role="tablist" aria-label="遊び方の項目"></div><div id="rBody" tabindex="0"></div><button data-x class="go">閉じる</button></dialog>
+<dialog id="dNet"><h2>みんなのスマホで遊ぶ</h2><div id="nAway" hidden><p>この遊び方は、下のページで使える。友達にも同じURLを送る。</p><p><a href="https://runta8221.github.io/omihachiman/" target="_blank" rel="noopener">runta8221.github.io/omihachiman</a></p><button data-x class="go">閉じる</button></div>
+<div id="nIn"><label for="nName">自分の名前</label><input id="nName" maxlength="10" autocomplete="off"><button id="nMake" class="go">部屋を作る</button><p class="or">友達が作った部屋に入る</p><div class="jn"><input id="nCode" inputmode="numeric" maxlength="4" placeholder="4桁の番号" aria-label="部屋番号" autocomplete="off"><button id="nJoin">入る</button></div><p id="nErr" role="status" class="s"></p><button data-x>閉じる</button></div>
+<div id="nRoom" hidden><p class="s">部屋番号</p><p id="nNo"></p><button id="nShare">招待のURLを送る</button><div id="nList"></div><div id="nSet"><button id="nCpu">＋ CPUを追加</button><label class="ln">長さ<select id="nLen"><option value="0"></option><option value="1"></option><option value="2"></option></select></label><label class="tgl"><span>得点を最後まで隠す</span><input type="checkbox" id="nHide"></label></div><p id="nWait" role="status"></p><button id="nGo" class="go"></button><button id="nLeave">部屋を出る</button></div></dialog>
 <dialog id="dTut"><h2>これで一通り</h2><table id="tEnd"></table><h3>人と遊ぶとき</h3><ul><li>順番に1枚ずつ引いて置く。</li><li>誰かの兜がいる城、道、水田には、後から置けない。</li><li>別々に置いた兜がつながったら、数の多い人の点になる。</li></ul><button id="tPlay" class="go">対戦の準備へ</button><button id="tRule">点の一覧を見る</button></dialog>
-<dialog id="dMenu"><h2>メニュー</h2><button id="mRule">遊び方</button><button id="mHide">得点を隠す</button><button id="mName">名前を変える</button><button id="mQuit">最初の画面に戻る（続きは残る）</button><button data-x class="go">対戦に戻る</button></dialog>
-<dialog id="dEnd"><h2>結果</h2><table id="rank"></table><button id="again" class="go">同じ人でもう一度</button><button id="toTop">最初の画面へ</button><button data-x>盤面を見る</button></dialog>
+<dialog id="dMenu"><h2>メニュー</h2><p id="mNo" hidden></p><button id="mRule">遊び方</button><button id="mHide">得点を隠す</button><button id="mName">名前を変える</button><button id="mQuit">最初の画面に戻る（続きは残る）</button><button data-x class="go">対戦に戻る</button></dialog>
+<dialog id="dEnd"><h2>結果</h2><table id="rank"></table><p id="eWait" class="s" hidden>もう一度遊ぶときは、部屋主が始めるのを待つ</p><button id="again" class="go">同じ人でもう一度</button><button id="toTop">最初の画面へ</button><button data-x>盤面を見る</button></dialog>
 <dialog id="dCfg"><h2>バランス調整</h2><p class="s">次の対戦から使われる。赤い数字は標準から変えたもの。</p><div id="par"></div><button id="cfgStd">標準に戻す</button>
 <h2 style="margin-top:18px">試し打ち</h2><label class="row"><span style="flex:1">人数</span><select id="simN"><option>2</option><option selected>3</option><option>4</option></select></label><button id="simGo" class="go">CPU同士で100回対戦</button><div id="simOut"></div><button data-x>閉じる</button></dialog>
 <dialog id="dName"><h2>名前を変える</h2><div id="nrows"></div><button id="nameOk" class="go">決定</button><button data-x>やめる</button></dialog>
@@ -435,7 +442,7 @@ function fit(){const b=$('sv').getBoundingClientRect();if(!b.width)return;const 
 const shown=new Map;
 function drawTiles(){for(const[k,o]of shown){const t=G.T[k];if(!t||t.c+'/'+t.r+'/'+t.v+'/'+(P.cut||0)!==o.id){o.el.remove();shown.delete(k)}}
   for(const k in G.T)if(!shown.has(k)){const t=G.T[k],[x,y]=XY(k),el=document.createElementNS('http://www.w3.org/2000/svg','image');el.setAttribute('href',art(t.c,t.r,t.v).u);for(const[a,b]of Object.entries({x:x*100,y:y*100,width:100.2,height:100.2}))el.setAttribute(a,b);$('tl').append(el);shown.set(k,{el,id:t.c+'/'+t.r+'/'+t.v+'/'+(P.cut||0)})}}
-const cpu=()=>!G.over&&me().c>=0;
+const cpu=()=>!G.over&&(me().c>=0||net.on&&!mine()); // 自分が触れない番
 // 残りの兜：手元=色付き、置いてある=枠だけ、水田（戻らない）=黄色い枠に線
 const HM='M1 9.5Q0 7 2 6.5Q1.5 1 6 1T10 6.5Q12 7 11 9.5Q6 12.5 1 9.5Z';
 function stock(p,i){let f=0,o=0;for(const k in G.T){const t=G.T[k];if(t.f&&t.f.p===i)T4(t).n[t.f.s].t==='F'?f++:o++}
@@ -443,7 +450,7 @@ function stock(p,i){let f=0,o=0;for(const k in G.T){const t=G.T[k];if(t.f&&t.f.p
   return`<small class="hp" aria-label="手元の兜${p.fl}個、置いてある兜${o}個、水田の兜${f}個">${one('a',p.fl)}${one('o',o)}${one('f',f)}</small>`}
 function render(){P=G.P;const pk=!G.over&&!G.cur;avail=G.over||pk?{}:spots(G.T,G.cur);if(tut()&&!pk&&!G.over){const a=TUT[G.tut].at;avail={[a]:avail[a]}}const auto=cpu();
   $('scores').style.setProperty('--c',G.pl.length===1?1:G.pl.length===2||G.pl.length===4?2:3);$('side').style.setProperty('--pc',me().col);
-  $('scores').innerHTML=G.pl.map((p,i)=>`<div class="p ${i===G.turn&&!G.over?'on':''}" style="--pc:${p.col}"><div class="av"><img src="${kabu(p.col)}" alt=""><em class="${p.fl?p.fl<3?'low':'':'no'}">${p.fl}</em></div><span>${esc(p.n)}</span><b>${G.hide&&!G.over?'？':p.pt}</b>${stock(p,i)}</div>`).join('');
+  $('scores').innerHTML=G.pl.map((p,i)=>`<div class="p ${i===G.turn&&!G.over?'on':''}${net.on&&p.c<0&&net.lost(p.u)?' off':''}" style="--pc:${p.col}"><div class="av"><img src="${kabu(p.col)}" alt=""><em class="${p.fl?p.fl<3?'low':'':'no'}">${p.fl}</em></div><span>${esc(p.n)}${net.on?p.c>=0&&p.u?'（CPU）':'':''}</span><b>${G.hide&&!G.over?'？':p.pt}</b>${stock(p,i)}</div>`).join('');
   coach();if(!manual&&!gh)fit();drawTiles();let h='',msg=null;const ch=gh?choices():[];
   if(sel&&G.T[sel.k]){const F=feature(G.T,sel.k,sel.i);h+=glow(F);msg=describe(G.T,F)}
   for(const k in G.T){const[x,y]=XY(k),t=G.T[k];if(!t.f&&k!==G.last)continue;h+=`<g transform="translate(${x*100} ${y*100})">${k===G.last?'<rect x="2" y="2" width="96" height="96" fill="none" stroke="#fff" stroke-width="4"/>':''}${t.f?flagSvg(T4(t).n[t.f.s].p,G.pl[t.f.p].col,T4(t).n[t.f.s].t==='F'):''}</g>`}
@@ -452,31 +459,34 @@ function render(){P=G.P;const pk=!G.over&&!G.cur;avail=G.over||pk?{}:spots(G.T,G
     if(gh.f!=null)withGhost(k=>{const F=feature(G.T,k,gh.f);h+=glow(F);msg=describe(G.T,F)});
     h+=`<g transform="translate(${gh.x*100} ${gh.y*100})"><rect width="100" height="100" fill="none" stroke="#fff" stroke-width="5"/>${ch.map(c=>c.i===gh.f?flagSvg(ns[c.i].p,me().col,c.t==='F'):fl(ns[c.i].p,`<circle r="9.5" fill="#1c140e"/><circle r="8.5" fill="#fff"/><text y="3.4" text-anchor="middle" font-size="${c.l.length>1?7.5:9.5}" font-weight="700" fill="#1c140e">${c.l}</text>`)).join('')}</g>`}
   if(gh){const n=avail[K(gh.x,gh.y)].length,[a,b]=rotPos();h+=fl([a,b],`<circle r="15" fill="#fff"/><circle r="13" fill="${n>1?'#1d1a17':'#a59d90'}"/><path d="M6.2-3.4A7 7 0 1 0 7 1.6M7.4-8V-2.6H2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`)}
+  {const v=peek();if(v){const q={c:G.cur,r:v.r,v:G.deck.length%6},n=T4(q).n[v.f];h+=`<g transform="translate(${v.x*100} ${v.y*100})"><image href="${art(q.c,q.r,q.v).u}" width="100" height="100" opacity=".82"/><rect width="100" height="100" fill="none" stroke="${me().col}" stroke-width="5" stroke-dasharray="12 8"/>${n?flagSvg(n.p,me().col,n.t==='F'):''}</g>`}}
   $('ov').innerHTML=h;$('next').innerHTML=G.over||pk?'':`<image href="${art(G.cur,gh?gh.r:hr,G.deck.length%6).u}" width="100" height="100"/>`;
-  const w=me().n;let t,m='';if(msg){t=msg.t;m=msg.m}else if(G.over){t='対戦終了';m='盤面を押すと、場所ごとの内訳が見える'}else if(auto){t=`${w}の番`;m='考え中'}else if(G.tw){t='上の説明を読む';m='「次へ」で続ける'}else if(pk){t=`${w}の番：山から1枚引く`;m='好きな山を押すと、めくれる'}else if(!gh){t=`${w}の番：タイルを置く`;m='盤面まで運ぶか、点線の場所を押す'}else if(!me().fl){t='兜が手元にない';m='このまま決定して次へ'}else if(!ch.length){t='兜を置ける場所がない';m='このまま決定して次へ'}else{t='兜を置く？';m='兜をタイルの上へ運ぶか、下のボタンで選ぶ'}
+  const w=net.on&&!G.over&&mine()?'あなた':me().n;let t,m='';if(msg){t=msg.t;m=msg.m}else if(G.over){t='対戦終了';m='盤面を押すと、場所ごとの内訳が見える'}else if(auto){const pv=peek();t=`${w}${me().c<0?'さん':''}の番`;m=me().c>=0?'考え中':net.lost(me().u)?'通信が切れている。戻るのを待っている':pk?'山から引くところ':pv?pv.f!=null?'兜を置こうとしている':'置く場所を選んでいる':'引いたタイルを見ている'}else if(G.tw){t='上の説明を読む';m='「次へ」で続ける'}else if(pk){t=`${w}の番：山から1枚引く`;m='好きな山を押すと、めくれる'}else if(!gh){t=`${w}の番：タイルを置く`;m='盤面まで運ぶか、点線の場所を押す'}else if(!me().fl){t='兜が手元にない';m='このまま決定して次へ'}else if(!ch.length){t='兜を置ける場所がない';m='このまま決定して次へ'}else{t='兜を置く？';m='兜をタイルの上へ運ぶか、下のボタンで選ぶ'}
+  if(net.on&&net.down){t='電波が切れている';m='つなぎ直している。そのまま待つ'}
   $('ttl').textContent=t;$('msg').textContent=m;$('msg').style.whiteSpace='pre-line';$('left').textContent=G.over?'終了':`残り ${G.deck.length+(G.cur?1:0)}枚`;
   $('side').classList.toggle('pick',pk);$('piles').innerHTML=pk?[0,1,2,3].map(i=>{const n=pile(G,i);return`<button data-i="${i}"${n&&!auto&&!G.tw?'':' disabled'} aria-label="${i+1}番目の山、残り${n}枚" style="--h:${Math.min(7,Math.ceil(n/3))}px">${n?`<img src="${back()}" alt="" draggable="false">`:''}<em>${n}</em></button>`}).join(''):'';
   $('tok').hidden=!(gh&&me().fl&&ch.length);$('tok').innerHTML=$('tok').hidden?'':`<img src="${kabu(me().col)}" alt="" draggable="false">`;$('tok').classList.toggle('used',!!gh&&gh.f!=null);
   $('chips').innerHTML=ch.map(c=>`<button data-c="${c.i}" class="${c.i===gh.f?'on':''}" aria-pressed="${c.i===gh.f}">${c.l}<small>${c.s}</small></button>`).join('');
-  $('rot').hidden=!!gh;$('rot').disabled=G.over||auto||pk||gh&&avail[K(gh.x,gh.y)].length<2;$('ok').disabled=!gh&&!G.over||tut()&&(G.over||gh&&gh.f==null);$('ok').textContent=G.over?'結果を見る':G.tw?'「次へ」で続ける':pk?'先に山から引く':!gh?'先にタイルを置く':gh.f!=null?'兜を置いて決定':tut()?'先に兜を置く':'置かずに決定';
-  $('undo').disabled=!hist.some(s=>{const g=JSON.parse(s);return g.pl[g.turn].c<0});
-  if(!tut())store('omi-game3',G);
-  clearTimeout(timer);if(auto&&!$('game').hidden)timer=setTimeout(()=>{if(pk){const L=[0,1,2,3].filter(i=>pile(G,i));pick(L[Math.random()*L.length|0])}else commit(...think(G))},pk?650:900)}
+  if(net.on&&!G.over){const i=G.pl.findIndex(p=>p.u===net.uid);if(i>=0&&G.pl[i].c>=0)$('chips').innerHTML='<button class="wd" data-back="'+i+'">CPUから自分に戻す</button>';else if(net.host()&&me().c<0&&!mine()&&net.lost(me().u))$('chips').innerHTML='<button class="wd" data-cpu="'+G.turn+'">CPUに代えて進める</button>'}$('side').classList.toggle('sb',!!$('chips').querySelector('.wd'));
+  $('rot').hidden=!!gh;$('rot').disabled=G.over||auto||pk||gh&&avail[K(gh.x,gh.y)].length<2;$('ok').disabled=!gh&&!G.over||tut()&&(G.over||gh&&gh.f==null);$('ok').textContent=G.over?'結果を見る':net.on&&auto?'待っている':G.tw?'「次へ」で続ける':pk?'先に山から引く':!gh?'先にタイルを置く':gh.f!=null?'兜を置いて決定':tut()?'先に兜を置く':'置かずに決定';
+  $('undo').disabled=net.on?!gh:!hist.some(s=>{const g=JSON.parse(s);return g.pl[g.turn].c<0});
+  if(!tut()&&!net.on)store('omi-game3',G);sendLive();
+  clearTimeout(timer);if(auto&&me().c>=0&&(!net.on||net.host())&&!$('game').hidden)timer=setTimeout(()=>{if(pk){const L=[0,1,2,3].filter(i=>pile(G,i));pick(L[Math.random()*L.length|0])}else commit(...think(G))},pk?650:900)}
 // 裏面：藍の地に金の枠と、水路と堀を表す輪
 function back(){if(!pic.has('back'))pic.set('back',cv(220,c=>{c.scale(2.2,2.2);c.fillStyle='#8f2415';c.fillRect(0,0,100,100);c.strokeStyle='#a63724';c.lineWidth=2;for(let y=-10;y<120;y+=10)for(let x=-10;x<120;x+=10){c.beginPath();c.moveTo(x,y);c.lineTo(x+5,y+5);c.lineTo(x+10,y);c.stroke()}c.strokeStyle='#e9b32a';c.lineWidth=2.6;c.strokeRect(6,6,88,88);c.lineWidth=1;c.strokeRect(10,10,80,80);c.fillStyle='#8f2415';c.beginPath();c.arc(50,50,27,0,7);c.fill();c.lineWidth=3;c.stroke();c.fillStyle='#e9b32a';c.beginPath();c.moveTo(29,62);c.lineTo(34,50);c.lineTo(66,50);c.lineTo(71,62);c.closePath();c.fill();c.fillRect(38,40,24,8);c.beginPath();c.moveTo(31,42);c.quadraticCurveTo(50,34,50,29);c.quadraticCurveTo(50,34,69,42);c.closePath();c.fill()}).toDataURL());return pic.get('back')}
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function pick(i){if(G.over||G.cur||G.tw||!pile(G,i))return;const b=$('piles').children[i],r=b&&b.getBoundingClientRect(),n=me().n,c=take(G,i);hr=0;
-  if(!G.cur){toast(`${n}が引いたタイルは置ける場所がないので、捨てた`);render();if(G.over)finish();return}
-  render();const t=$('tw'),q=t.getBoundingClientRect();if(r&&t.animate&&!calm()){const dx=r.left+r.width/2-q.left-q.width/2,dy=r.top+r.height/2-q.top-q.height/2,bk=$('bk');bk.src=back();bk.hidden=false;
+  if(!G.cur){const d=`${n}が引いたタイルは置ける場所がないので、捨てた`;toast(d);push(d);render();if(G.over)finish();return}
+  push();render();const t=$('tw'),q=t.getBoundingClientRect();if(r&&t.animate&&!calm()){const dx=r.left+r.width/2-q.left-q.width/2,dy=r.top+r.height/2-q.top-q.height/2,bk=$('bk');bk.src=back();bk.hidden=false;
     bk.animate([{opacity:1},{opacity:1,offset:.499},{opacity:0,offset:.5},{opacity:0}],{duration:520,fill:'both'}).onfinish=()=>bk.hidden=true;
     t.animate([{transform:`translate(${dx}px,${dy}px) scale(.8,.8)`},{transform:`translate(${dx*.3}px,${dy*.3-26}px) scale(0,1.12)`,offset:.5},{transform:'translate(0,-10px) scale(1.08,1.08)',offset:.82},{transform:'none'}],{duration:520,easing:'ease-out'})}}
-function commit(x,y,r,f){hist.push(JSON.stringify(G));if(hist.length>40)hist.shift();const got=play(G,x,y,r,f);gh=sel=null;hr=0;if(tut()){G.tut++;G.tw=1;G.tg=Object.values(got).reduce((a,b)=>a+b,0);return render()}
-  const a=Object.keys(got).map(p=>G.hide&&!G.over?`${G.pl[p].n}に得点`:`${G.pl[p].n} +${got[p]}点`);if(!G.over)a.push(`次は${me().n}さん`);if(a.length)toast(a.join('　'));render();if(G.over)finish()}
-function finish(){if(tut())return tutEnd();const s=[...G.pl].sort((a,b)=>b.pt-a.pt);$('rank').innerHTML='<tr><th>順位</th><th>名前</th><th>計</th><th>城</th><th>城下町</th><th>道</th><th>年貢</th><th>寺社</th></tr>'+s.map(p=>`<tr><td>${1+s.filter(q=>q.pt>p.pt).length}</td><td>${esc(p.n)}</td><td><b>${p.pt}</b></td><td>${p.src.T}</td><td>${p.src.X}</td><td>${p.src.W}</td><td>${p.src.F}</td><td>${p.src.J}</td></tr>`).join('');if(!$('dEnd').open)$('dEnd').showModal()}
+function commit(x,y,r,f){if(!net.on)hist.push(JSON.stringify(G));if(hist.length>40)hist.shift();const got=play(G,x,y,r,f);gh=sel=null;hr=0;if(tut()){G.tut++;G.tw=1;G.tg=Object.values(got).reduce((a,b)=>a+b,0);return render()}
+  const a=Object.keys(got).map(p=>G.hide&&!G.over?`${G.pl[p].n}に得点`:`${G.pl[p].n} +${got[p]}点`);push(a.join('　'));if(!G.over)a.push(net.on?turnText():`次は${me().n}さん`);if(a.length)toast(a.join('　'));render();if(G.over)finish()}
+function finish(){if(tut())return tutEnd();const s=[...G.pl].sort((a,b)=>b.pt-a.pt);$('rank').innerHTML='<tr><th>順位</th><th>名前</th><th>計</th><th>城</th><th>城下町</th><th>道</th><th>年貢</th><th>寺社</th></tr>'+s.map(p=>`<tr><td>${1+s.filter(q=>q.pt>p.pt).length}</td><td>${esc(p.n)}</td><td><b>${p.pt}</b></td><td>${p.src.T}</td><td>${p.src.X}</td><td>${p.src.W}</td><td>${p.src.F}</td><td>${p.src.J}</td></tr>`).join('');$('again').hidden=net.on&&!net.host();$('eWait').hidden=!net.on||net.host();$('toTop').textContent=net.on?'部屋を出る':'最初の画面へ';if(!$('dEnd').open)$('dEnd').showModal()}
 function newGame(){kept=null;P={...cfg};let a=setup.map(player);if($('order').value==='1')shuf(a);const len=+$('len').value;store('omi-len',len);G=make(a,len);G.P=P;split(G);G.hide=$('hide').checked;store('omi-hide',G.hide);hist=[];manual=false;sel=null;show(true);toast(`${me().n}さんから`)}
 function show(g){$('setup').hidden=g;$('game').hidden=!g;clearTimeout(timer);gh=sel=null;if(g)render();else drawSetup()}
 function rotate(){if(!gh)return;const a=avail[K(gh.x,gh.y)];if(a.length>1){gh.r=a[(a.indexOf(gh.r)+1)%a.length];gh.f=null}render()}
-function ok(){if(tut()&&!(gh&&gh.f!=null))return;if(G.over)finish();else if(gh)commit(gh.x,gh.y,gh.r,gh.f)}
+function ok(){if(tut()&&!(gh&&gh.f!=null))return;if(G.over)finish();else if(gh&&!cpu())commit(gh.x,gh.y,gh.r,gh.f)}
 function tap(cx,cy){const b=$('sv').getBoundingClientRect(),px=(cx-b.left-cam.x)/cam.z,py=(cy-b.top-cam.y)/cam.z,x=Math.floor(px/100),y=Math.floor(py/100),k=K(x,y),u=px-x*100,v=py-y*100;
   if(G.T[k]){const t=G.T[k],ns=T4(t).n;let i=ns.findIndex(n=>n.t==='J'&&Math.hypot(n.p[0]-u,n.p[1]-v)<15);if(i<0)i=ns.findIndex((n,j)=>n.t!=='J'&&area(t,j).seen[(v*2|0)*N+(u*2|0)]);sel=i<0||sel&&sel.k===k&&sel.i===i?null:{k,i};return render()}
   if(G.over||cpu())return;
@@ -518,10 +528,10 @@ sv.addEventListener('pointerup',e=>{if(dg){if(dragEnd(e)==='tap')tap(e.clientX,e
 sv.addEventListener('pointercancel',e=>dg?dragEnd(e,false):pts.delete(e.pointerId));
 sv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 const mid=f=>{const b=sv.getBoundingClientRect();zoomAt(f,b.left+b.width/2,b.top+b.height/2)};
-$('zi').onclick=()=>mid(1.3);$('zo').onclick=()=>mid(1/1.3);$('fit').onclick=()=>{manual=false;fit()};$('rot').onclick=()=>{if(gh)rotate();else{hr=(hr+1)%4;render()}};$('piles').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!cpu())pick(+b.dataset.i)};$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&gh){const i=+b.dataset.c;gh.f=gh.f===i?null:i;render()}};$('ok').onclick=ok;
-$('undo').onclick=()=>{while(hist.length){G=JSON.parse(hist.pop());if(me().c<0)break}gh=sel=null;manual=false;render();toast('1手戻した')};
-$('menu').onclick=()=>{$('mHide').textContent=G.hide?'得点を表示する':'得点を隠す';$('mHide').hidden=G.over||tut();$('mName').hidden=tut();$('mQuit').textContent=tut()?'チュートリアルをやめる':'最初の画面に戻る（続きは残る）';$('dMenu').showModal()};$('rule0').onclick=()=>openRule();$('mRule').onclick=()=>{$('dMenu').close();openRule()};
-$('mQuit').onclick=()=>{$('dMenu').close();tut()?endTut():show(false)};$('toTop').onclick=()=>{$('dEnd').close();show(false)};$('again').onclick=()=>{$('dEnd').close();newGame()};
+$('zi').onclick=()=>mid(1.3);$('zo').onclick=()=>mid(1/1.3);$('fit').onclick=()=>{manual=false;fit()};$('rot').onclick=()=>{if(gh)rotate();else{hr=(hr+1)%4;render()}};$('piles').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!cpu())pick(+b.dataset.i)};$('chips').onclick=e=>{const w=e.target.closest('.wd');if(w)return w.dataset.cpu!=null?swap(+w.dataset.cpu,1):swap(+w.dataset.back,-1);const b=e.target.closest('[data-c]');if(b&&gh){const i=+b.dataset.c;gh.f=gh.f===i?null:i;render()}};$('ok').onclick=ok;
+$('undo').onclick=()=>{if(net.on){if(gh){gh=null;render()}return}while(hist.length){G=JSON.parse(hist.pop());if(me().c<0)break}gh=sel=null;manual=false;render();toast('1手戻した')};
+$('menu').onclick=()=>{$('mHide').textContent=G.hide?'得点を表示する':'得点を隠す';$('mHide').hidden=G.over||tut()||net.on;$('mName').hidden=tut()||net.on;$('mNo').hidden=!net.on;$('mNo').textContent='部屋番号 '+net.room;$('mQuit').textContent=net.on?'部屋を出る（あとで戻れる）':tut()?'チュートリアルをやめる':'最初の画面に戻る（続きは残る）';$('dMenu').showModal()};$('rule0').onclick=()=>openRule();$('mRule').onclick=()=>{$('dMenu').close();openRule()};
+$('mQuit').onclick=()=>{$('dMenu').close();net.on?leave():tut()?endTut():show(false)};$('toTop').onclick=()=>{$('dEnd').close();net.on?leave():show(false)};$('again').onclick=()=>{$('dEnd').close();net.on?startNet():newGame()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 addEventListener('keydown',e=>{if($('game').hidden||document.querySelector('dialog[open]')||e.target.tagName==='BUTTON'&&e.key==='Enter')return;if(e.key==='r'||e.key==='R')rotate();if(e.key==='Enter')ok()});
 addEventListener('resize',()=>{if(G&&!$('game').hidden&&!manual)fit()});
@@ -558,7 +568,7 @@ const TUT=[
 {c:'10j',at:'0,1',h:'J',draw:'この道を完成させよう。1枚引く。',place:'道の端に寺があるタイル。道の下につなげよう。',hel:'これで道の両端がふさがる。新しい兜は「寺」に置こう。',done:p=>`道が完成して、3枚で${p}点。道の兜は戻った。寺の兜は、周りの8枚が埋まると${8*P.jin}点になって戻る。`},
 {c:'16p',at:'-1,0',h:'F',draw:'最後は水田。1枚引こう。',place:'池のある水田。水田は、道と城壁で仕切られるまで、どこまでもつながる。',hel:'「田」に兜を置く。置いた人は寝てしまい、最後まで戻らない。',done:()=>`水田の点は最後に入る。接している完成した城1つにつき${P.nen}点、池があれば${P.pond}点。`}];
 let kept=null;const tut=()=>G&&G.tut!=null;
-function startTut(){if(G&&G.tut==null)kept={G,hist};P={...STD};G={pl:[player({n:'あなた',c:-1},0)],deck:Array(12).fill('0'),pid:Array.from({length:12},(_,i)=>i/3|0),T:{'0,0':{c:'0',r:0,v:0}},turn:0,cur:null,last:'0,0',over:false,ver:3,P,tut:0,tw:0};hist=[];manual=false;show(true)}
+function startTut(){if(net.on)return;if(G&&G.tut==null)kept={G,hist};P={...STD};G={pl:[player({n:'あなた',c:-1},0)],deck:Array(12).fill('0'),pid:Array.from({length:12},(_,i)=>i/3|0),T:{'0,0':{c:'0',r:0,v:0}},turn:0,cur:null,last:'0,0',over:false,ver:3,P,tut:0,tw:0};hist=[];manual=false;show(true)}
 function endTut(){store('omi-tut',1);if(kept){G=kept.G;hist=kept.hist}else{G=null;hist=[]}kept=null;show(false)}
 const tutOk=(k,i)=>{const t=TUT[G.tut],F=feature(G.T,k,i);return t&&F.t===t.h&&(F.t==='J'||F.cells.has('0,0'))};
 function coach(){const on=tut();$('coach').hidden=!on;$('game').classList.toggle('tut',on);if(!on)return;const w=G.tw||G.over,n=w?G.tut:G.tut+1,s=w?'next':!G.cur?'draw':!gh?'place':gh.f==null?'hel':'ok',t=TUT[w?G.tut-1:G.tut];$('game').dataset.t=G.over?'':s;
@@ -586,9 +596,82 @@ kabuto:()=>{const i=c=>`<svg class="hm" viewBox="0 0 12 12">${c}</svg>`,m=mini([
 <h3>もう誰かがいる場所には置けない</h3><p>つながった先に兜が1つでもあると、自分の兜でも置けない。</p><h3>後からつながるのはあり</h3>${m.svg}<p>離れた所に置いた兜が、間のタイルでつながることがある。そのときは<b>兜が多い人</b>の点になる。</p><table><tr><th>同じ数なら</th><th></th></tr><tr><td>城、道</td><td>全員に満点が入る</td></tr><tr><td>水田</td><td>誰にも入らない</td></tr><tr><td>寺、神社</td><td>1人しか置けない</td></tr></table>`},
 sousa:()=>`<table class="op">${[['引く','山を押す'],['置く','タイルを運ぶか、点線の場所を押す'],['回す','置いたタイルの角の丸いボタン。PCはR'],['兜を置く','兜をタイルの上へ運ぶか、下のボタンを押す'],['兜をやめる','兜をタイルの外へ運ぶか、同じボタンをもう一度押す'],['決定','赤いボタン。PCはEnter'],['やり直す','「戻す」で1手前へ'],['今の点を見る','盤面の城、道、水田、寺を押す'],['動かす','盤面を指かマウスで引く'],['拡大','2本指、ホイール、右下の＋と−'],['得点を隠す','メニューから']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`,
 komari:()=>[['兜を置く場所が出ない','手元の兜が0個か、そのタイルの城や道や水田に、つながった先で誰かの兜がいる。'],['城が完成しない','城壁に開いている所が残っている。城を押すと、つながっている範囲が青く光る。'],['道の兜が戻らない','道の端がどこか開いている。'+(P.cut?'辻、行き止まり、城門、寺でふさがる。':'行き止まり、城門、寺でふさがる。')],['水田の兜が戻らない','戻らない決まり。その代わり、最後に城の数だけ年貢が入る。早く置くほど広がるが、兜は1つ減る。'],['置いた水田が0点','接している城がまだ完成していないか、ほかの人と兜の数が同じか、少ない。'],['引いたタイルが消えた','どこにも置けないタイルは捨てて、もう1枚引く。'],['途中でやめたい','メニューから最初の画面に戻る。続きは自動で残り、「続きから」で再開できる。']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')};
-function openRule(t){if(typeof t==='string')tab=t;const old=P;P=G&&!$('game').hidden?G.P:cfg;$('rTabs').innerHTML=TAB.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');$('rBody').innerHTML=PAGE[tab]();P=old;if(!$('dRule').open)$('dRule').showModal();$('rBody').scrollTop=0}
+function openRule(t){$('rTut').hidden=net.on;if(typeof t==='string')tab=t;const old=P;P=G&&!$('game').hidden?G.P:cfg;$('rTabs').innerHTML=TAB.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');$('rBody').innerHTML=PAGE[tab]();P=old;if(!$('dRule').open)$('dRule').showModal();$('rBody').scrollTop=0}
 $('rTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){openRule(b.dataset.t);$('rTabs').querySelector('[aria-selected=true]').focus()}};
 $('help').onclick=()=>openRule();
+
+/* みんなのスマホで遊ぶ：部屋の状態をFirebase Realtime Databaseに置き、全員が同じものを見る。
+   書けるのは手番の人だけ（CPUの番は部屋主）。game.sは手数で、1ずつしか増やせない決まりなので、同時に書いても片方だけが通る */
+const FB=window.OMI_FB||{key:'AIzaSyCfisIWyYterVcdX_rs1RzODaqPadomE28',db:'https://omihachiman-17793-default-rtdb.asia-southeast1.firebasedatabase.app',id:'https://identitytoolkit.googleapis.com/v1/accounts:signUp',tk:'https://securetoken.googleapis.com/v1/token'};
+const HOME='https://runta8221.github.io/omihachiman/',canNet=!!window.OMI_FB||location.hostname.endsWith('github.io');
+const BEAT=20000,LOST=75000,DAY=864e5,NOW={'.sv':'timestamp'};
+const net={on:false,uid:null,room:null,R:null,s:0,off:0,es:null,live:'',down:false,key:'',q:Promise.resolve()};
+net.host=()=>!!net.R&&net.R.host===net.uid;
+net.lost=u=>{const m=net.R&&net.R.mem&&net.R.mem[u];return !m||u!==net.uid&&m.t<Date.now()+net.off-LOST};
+const memb=()=>Object.entries(net.R&&net.R.mem||{}).map(([u,m])=>({u,...m})).sort((a,b)=>a.j-b.j||(a.u<b.u?-1:1));
+const rcfg=()=>{try{return JSON.parse(net.R.cfg)}catch(e){return{len:1,order:1,hide:false,cpu:[],P:STD}}};
+const wait=t=>new Promise(r=>setTimeout(r,t));
+class Deny extends Error{}
+async function token(){if(net.tk&&net.exp>Date.now()+3e5)return net.tk;if(net.tp)return net.tp;
+  return net.tp=(async()=>{const sv=store('omi-net')||{},rt=net.rt||sv.rt;let j;
+    if(rt){const r=await fetch(FB.tk+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt)});if(r.ok){const o=await r.json();j={idToken:o.id_token,refreshToken:o.refresh_token,localId:o.user_id,expiresIn:o.expires_in}}else if(r.status>=500)throw Error('auth')}
+    if(!j){const r=await fetch(FB.id+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Deny(e.error&&e.error.message||'auth')}j=await r.json()}
+    net.tk=j.idToken;net.rt=j.refreshToken;net.uid=j.localId;net.exp=Date.now()+j.expiresIn*1000;store('omi-net',{...store('omi-net'),rt:net.rt,uid:net.uid});return net.tk})().finally(()=>net.tp=null)}
+async function api(m,path,body,room=net.room){const r=await fetch(`${FB.db}/rooms/${room}${path}.json?auth=${await token()}`,{method:m,body:body===undefined?undefined:JSON.stringify(body)});if(r.ok)return r.json();if(r.status===401){const t=await r.text();if(/expired|parse/i.test(t)){net.exp=0;throw Error('token')}throw new Deny(t)}throw r.status<500?new Deny('http'+r.status):Error('http'+r.status)}
+// 電波が切れているあいだは、つながるまで送り直す。断られたらDenyを投げる
+async function sure(m,path,body){const room=net.room;for(let n=0;net.room===room;n++){try{const r=await api(m,path,body,room);if(net.down){net.down=false;if(net.on)render()}return r}catch(e){if(e instanceof Deny)throw e;if(!net.down){net.down=true;if(net.on)render()}await wait(Math.min(5000,800*(n+1)))}}}
+/* 受け取る */
+function apply(o,patch){const p=o.path.split('/').filter(Boolean);if(patch){for(const k in o.data)apply({path:[...p,...k.split('/')].join('/'),data:o.data[k]});return}
+  if(!p.length){net.R=o.data;return}let t=net.R=net.R||{};for(const k of p.slice(0,-1))t=t[k]=t[k]&&typeof t[k]==='object'?t[k]:{};const k=p[p.length-1];if(o.data===null)delete t[k];else t[k]=o.data}
+async function listen(){const room=net.room;if(net.es)net.es.close();net.es=null;let t;try{t=await token()}catch(e){if(net.room===room){net.down=true;clearTimeout(net.re);net.re=setTimeout(listen,3000);if(net.on)render()}return}if(net.room!==room)return;
+  const es=net.es=new EventSource(`${FB.db}/rooms/${room}.json?auth=${t}`),again=()=>{if(net.es!==es)return;es.close();net.es=null;net.down=true;if(net.on)render();clearTimeout(net.re);net.re=setTimeout(listen,1500)};
+  const on=p=>e=>{if(net.es!==es)return;const was=net.down;net.down=false;apply(JSON.parse(e.data),p);changed();if(was&&net.on)render()};es.addEventListener('put',on(false));es.addEventListener('patch',on(true));es.addEventListener('auth_revoked',()=>{net.exp=0;again()});es.addEventListener('cancel',again);es.onerror=again}
+function changed(){const R=net.R;if(!net.room)return;if(!R||!R.host){leaveLocal('部屋がなくなった');return}
+  if(R.game&&R.game.s>net.s)load(R.game);else if(net.on&&R.live!==net.seen&&!mine())render();net.seen=R.live;lobby();alive()}
+function load(g){const first=!net.on;net.s=g.s;G=JSON.parse(g.j);hist=[];gh=sel=null;hr=0;clearTimeout(timer);if(first){net.on=true;manual=false}if($('dEnd').open&&!G.over)$('dEnd').close();if($('dNet').open)$('dNet').close();
+  if(first||$('game').hidden)show(true);else render();const a=G.msg?[G.msg]:[];if(!G.over&&!G.cur)a.push(turnText());if(a.length)toast(a.join('　'));if(G.over)finish()}
+const mine=()=>me().u===net.uid&&me().c<0,turnText=()=>mine()?'あなたの番':`次は${me().n}さん`;
+/* 送る */
+function push(msg){if(!net.on)return;G.msg=msg||'';const s=++net.s,j=JSON.stringify(G);net.live='';net.q=net.q.then(()=>sure('PATCH','',{game:{s,j},live:null,at:NOW})).catch(async()=>{ // 先に別の手が入っていた：部屋の状態に合わせる
+    if(!net.on||!net.room)return;try{const g=await api('GET','/game');if(g){net.s=0;load(g)}}catch(e){listen()}})}
+function sendLive(){if(!net.on||G.over||!mine())return;const v=gh?JSON.stringify({s:net.s,x:gh.x,y:gh.y,r:gh.r,f:gh.f}):'';if(v===net.live)return;net.live=v;clearTimeout(net.lt);net.lt=setTimeout(()=>{if(net.on&&net.live===v)api(v?'PUT':'DELETE','/live',v||undefined).catch(()=>{})},180)}
+// 手番の人が今置こうとしている場所
+function peek(){if(!net.on||mine()||!net.R||!net.R.live||!G.cur)return null;try{const v=JSON.parse(net.R.live);return v.s===net.s&&avail[K(v.x,v.y)]?v:null}catch(e){return null}}
+function beat(){if(!net.room)return;api('PUT',`/mem/${net.uid}/t`,NOW).then(t=>{if(typeof t==='number')net.off=t-Date.now()}).catch(()=>{})}
+// 部屋主の通信が切れたら、残っている人のうち一番早く入った人が引き継ぐ
+function alive(){if(!net.R||!net.R.host||net.host()||!net.lost(net.R.host))return;const a=memb().filter(m=>!net.lost(m.u));if(a[0]&&a[0].u===net.uid&&!net.claim){net.claim=true;api('PUT','/host',net.uid).catch(()=>{}).finally(()=>setTimeout(()=>net.claim=false,5000))}}
+setInterval(()=>{if(!net.room)return;if(Date.now()-(net.lb||0)>=BEAT-500){net.lb=Date.now();beat()}if(net.exp&&net.exp<Date.now()+24e4)listen();alive();const k=memb().map(m=>net.lost(m.u)?0:1).join('')+net.host();if(k!==net.key){net.key=k;if(net.on)render();lobby()}},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&net.room){listen();beat()}});addEventListener('online',()=>{if(net.room)listen()});
+/* 部屋に入る、出る */
+const nmsg=(t,bad)=>{$('nErr').textContent=t;$('nErr').className=bad?'bad':'s'};
+const why=e=>e instanceof Deny?/OPERATION_NOT_ALLOWED|ADMIN_ONLY|CONFIGURATION/.test(e.message)?'匿名ログインがまだ有効になっていない':'部屋につなげない。Firebaseのルールを確認する':'通信できない。電波を確認する';
+const myName=()=>{const n=$('nName').value.trim();if(!n){nmsg('先に名前を入れる',1);$('nName').focus();return null}store('omi-name',n);return n};
+function enter(room){net.room=room;net.R=null;net.s=0;net.on=false;net.seen=undefined;net.lb=Date.now();net.key=net.lk='';store('omi-net',{...store('omi-net'),room});listen();beat()}
+const busy=b=>['nMake','nJoin'].forEach(i=>$(i).disabled=b);
+async function makeRoom(){const n=myName();if(!n)return;busy(true);nmsg('部屋を作っている');try{await token();const body={host:net.uid,at:NOW,cfg:JSON.stringify({len:+$('len').value,order:1,hide:$('hide').checked,cpu:[],P:cfg}),mem:{[net.uid]:{n,j:NOW,t:NOW}}};
+    for(let i=0;;i++){const c=String(1000+Math.random()*9000|0);try{await api('PUT','',body,c);enter(c);break}catch(e){if(!(e instanceof Deny)||i>5)throw e}}}catch(e){nmsg(why(e),1)}busy(false)}
+async function joinRoom(c){c=String(c||$('nCode').value).replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt()-65248)).trim();const n=myName();if(!n)return;if(!/^\d{4}$/.test(c))return nmsg('部屋番号は4桁の数字',1);busy(true);nmsg('部屋を探している');
+  try{const R=await api('GET','',undefined,c),now=Date.now();if(!R||!R.host||R.at<now-DAY)nmsg(`${c}の部屋が見つからない`,1);else{const m=R.mem||{},old=m[net.uid];if(!old&&Object.keys(m).length>5)nmsg('この部屋は6人でいっぱい',1);else{await api('PUT','/mem/'+net.uid,{n,j:old?old.j:NOW,t:NOW},c);enter(c)}}}catch(e){nmsg(why(e),1)}busy(false)}
+function leaveLocal(m){if(net.es)net.es.close();net.es=null;clearTimeout(net.re);const was=net.on;Object.assign(net,{room:null,R:null,on:false,s:0,down:false,live:'',q:Promise.resolve()});store('omi-net',{...store('omi-net'),room:null});clearTimeout(timer);if(was){G=null;hist=[];for(const d of['dMenu','dEnd','dRule'])if($(d).open)$(d).close();show(false)}lobby();if(m){openNet();nmsg(m,1)}}
+async function leave(){const room=net.room,u=net.uid,R=net.R,playing=net.on&&G&&!G.over,a=memb().filter(m=>m.u!==u&&!net.lost(m.u)),host=net.host();leaveLocal();if(playing){store('omi-net',{...store('omi-net'),room});lobby()}
+  try{if(host&&a[0])await api('PUT','/host',a[0].u,room);if(host&&!a.length&&!playing)await api('DELETE','',undefined,room);else if(playing)await api('PUT',`/mem/${u}/t`,1,room);else await api('DELETE','/mem/'+u,undefined,room)}catch(e){}drawSetup()}
+/* 対戦を始める（部屋主） */
+function startNet(){const c=rcfg(),m=memb().filter(x=>!net.lost(x.u)).slice(0,6-c.cpu.length),old=P;let a=[...m.map(x=>({n:x.n,c:-1,u:x.u})),...c.cpu.map((l,i)=>({n:'CPU'+(i+1),c:l}))].map((p,i)=>({...player(p,i),u:p.u||null}));if(a.length<2)return;
+  P={...STD,...c.P};a.forEach(p=>p.fl=P.hel);if(c.order)shuf(a);const g=make(a,c.len);g.P=P;split(g);g.hide=!!c.hide;P=old;const s=(net.R.game?net.R.game.s:0)+1;g.msg='はじまり';sure('PATCH','',{game:{s,j:JSON.stringify(g)},live:null,at:NOW}).catch(()=>{})}
+function swap(i,c){G.pl[i].c=c;const n=G.pl[i].n;gh=null;push(c<0?`${n}さんが戻った`:`${n}さんをCPUに代えた`);render()}
+/* 部屋の画面 */
+function openNet(){if(!canNet){$('nAway').hidden=false;$('nIn').hidden=$('nRoom').hidden=true;if(!$('dNet').open)$('dNet').showModal();return}$('nAway').hidden=true;if(!$('nName').value)$('nName').value=store('omi-name')||'';nmsg('');lobby();if(!$('dNet').open)$('dNet').showModal()}
+function lobby(){const r=!!net.room;$('nIn').hidden=r||!canNet;$('nRoom').hidden=!r;const sv=store('omi-net');$('back').hidden=!(canNet&&!r&&sv&&sv.room);$('back').textContent=`部屋${sv&&sv.room||''}に戻る`;if(!r||net.on)return;$('nNo').textContent=net.room;if(!net.R)return;
+  const c=rcfg(),h=net.host(),m=memb(),n=m.filter(x=>!net.lost(x.u)).length+c.cpu.length,lk=JSON.stringify([net.R.host,c,m.map(x=>[x.u,x.n,net.lost(x.u)])]);if(lk===net.lk)return;net.lk=lk;
+  $('nList').innerHTML=m.map((x,i)=>`<div class="row"><img src="${kabu(COL[i%6])}" alt="" width="40" height="40"><span>${esc(x.n)}${x.u===net.uid?'（自分）':''}</span><small>${net.lost(x.u)?'通信切れ':x.u===net.R.host?'部屋主':''}</small></div>`).join('')+c.cpu.map((l,i)=>`<div class="row"><img src="${kabu(COL[(m.length+i)%6])}" alt="" width="40" height="40"><span>CPU${i+1}</span>${h?`<button data-cx="${i}" aria-label="CPU${i+1}を外す">×</button>`:''}</div>`).join('');
+  $('nSet').hidden=!h;$('nWait').hidden=h;$('nGo').hidden=!h;$('nGo').disabled=n<2;$('nGo').textContent=n<2?'あと1人必要':`${n}人ではじめる`;$('nCpu').disabled=m.length+c.cpu.length>5;
+  const k=Math.max(2,Math.min(6,n));[...$('nLen').options].forEach((o,i)=>o.textContent=['短い','普通','長い'][i]+`（${count(k,i)}枚）`);$('nLen').value=c.len;$('nHide').checked=!!c.hide;const H=m.find(x=>x.u===net.R.host);$('nWait').textContent=`${count(k,c.len)}枚で対戦。${H?H.n:'部屋主'}さんが始めるのを待っている`}
+const setR=f=>{const c=rcfg();f(c);net.R.cfg=JSON.stringify(c);lobby();sure('PUT','/cfg',net.R.cfg).catch(()=>{})};
+$('net').onclick=openNet;$('nMake').onclick=makeRoom;$('nJoin').onclick=()=>joinRoom();$('nCode').onkeydown=e=>{if(e.key==='Enter')joinRoom()};$('nGo').onclick=startNet;$('nLeave').onclick=()=>{leave();openNet()};
+$('nCpu').onclick=()=>setR(c=>c.cpu.push(1));$('nList').onclick=e=>{const b=e.target.closest('[data-cx]');if(b)setR(c=>c.cpu.splice(+b.dataset.cx,1))};$('nLen').onchange=()=>setR(c=>c.len=+$('nLen').value);$('nHide').onchange=()=>setR(c=>c.hide=$('nHide').checked);
+$('nShare').onclick=async()=>{const u=(window.OMI_FB?location.origin+location.pathname:HOME)+'?r='+net.room,t=`近江八幡で遊ぼう。部屋番号は${net.room}`;try{if(navigator.share)return await navigator.share({title:'近江八幡',text:t,url:u});await navigator.clipboard.writeText(t+'\n'+u);$('nShare').textContent='コピーした';setTimeout(()=>$('nShare').textContent='招待のURLを送る',2000)}catch(e){if(e.name!=='AbortError')$('nShare').textContent=u}};
+$('dNet').addEventListener('cancel',e=>{if(net.room)e.preventDefault()});$('back').onclick=()=>{openNet();const sv=store('omi-net');$('nCode').value=sv.room;if($('nName').value)joinRoom(sv.room)};
+function netBoot(){lobby();const q=/[?&]r=(\d{4})/.exec(location.search);if(q&&canNet){history.replaceState(null,'',location.pathname);openNet();$('nCode').value=q[1];if($('nName').value)joinRoom(q[1]);else nmsg(`部屋${q[1]}に入る。名前を入れて「入る」を押す`)}}
 
 /* 開始画面 */
 function drawSetup(){store('omi-setup',setup);const g=G||store('omi-game3');$('resume').hidden=!(g&&!g.over);$('tut0').hidden=!!store('omi-tut');
@@ -604,12 +687,12 @@ for(const b of['rows','nrows']){$(b).addEventListener('focusin',e=>{if(e.target.
 /* 対戦中に名前を変える */
 function openNames(){$('dMenu').close();$('nrows').innerHTML=G.pl.map((p,i)=>`<div class="row"><img src="${kabu(p.col)}" alt="" width="44" height="44"><input id="g${i}" maxlength="10" autocomplete="off" enterkeyhint="next" aria-label="${i+1}人目の名前" value="${esc(p.n)}"></div>`).join('');$('dName').showModal()}
 $('mHide').onclick=()=>{G.hide=!G.hide;$('dMenu').close();render();toast(G.hide?'得点を隠した。最後に公開する':'得点を表示した')};
-$('mName').onclick=openNames;$('scores').onclick=e=>{if(!tut()&&e.target.closest('.p'))openNames()};
+$('mName').onclick=openNames;$('scores').onclick=e=>{if(!tut()&&!net.on&&e.target.closest('.p'))openNames()};
 $('nameOk').onclick=()=>{const v=G.pl.map((p,i)=>$('g'+i).value.trim()||p.n),put=g=>g.pl.forEach((p,i)=>p.n=v[i]);put(G);hist=hist.map(h=>{const g=JSON.parse(h);put(g);return JSON.stringify(g)});
   G.pl.forEach(p=>{const q=setup[p.si];if(q&&q.c===p.c)q.n=p.n});store('omi-setup',setup);$('dName').close();render()};$('addC').onclick=()=>add('CPU',1);$('start').onclick=newGame;
 $('resume').onclick=()=>{if(!G){G=store('omi-game3');hist=[]}manual=false;show(true)};
 $('hero').innerHTML=[['3t',2,2],['0t',1,0],['1',2,1],['9p',1,0],['9p',0,1],['4k',3,2],['16k',0,0],['8j',0,1]].slice(0,0).join('')+[['W13 T0 R2',{town:1}],['W13 T0 R2',{}],['W03 T12',{}],['T3 R012',{temple:'den'}],['T3 R012',{pond:1}],['R03 T12',{}],['T0123*',{}],['W2 T3 R01',{}]].map(([d,o],i)=>`<image href="${cv(260,c=>{c.scale(2.6,2.6);ART.tile(c,d,i*3+4,i%3,o)}).toDataURL('image/jpeg',.88)}" x="${i%4*100}" y="${(i/4|0)*100}" width="100.2" height="100.2"/>`).join('')+flagSvg([30,55],COL[0])+flagSvg([240,170],COL[1]);
-function boot(d){const s=d&&d.setup||store('omi-setup');if(Array.isArray(s)&&s.length>1)setup=s.map(p=>p.c<0&&/^P\d+$/.test(p.n)?{...p,n:''}:p);{const n=store('omi-cfg4'),o=n||store('omi-cfg3')||{};if(!Array.isArray(o.sh)||o.sh.length!==DEF.length)delete o.sh;cfg={...STD,...o}}$('hide').checked=!!store('omi-hide');const l=store('omi-len');if(l!=null)$('len').value=l;if(d&&d.G&&d.G.ver===3){G=d.G;hist=d.hist||[]}drawSetup();if(G&&d&&d.play)show(true)}
+function boot(d){const s=d&&d.setup||store('omi-setup');if(Array.isArray(s)&&s.length>1)setup=s.map(p=>p.c<0&&/^P\d+$/.test(p.n)?{...p,n:''}:p);{const n=store('omi-cfg4'),o=n||store('omi-cfg3')||{};if(!Array.isArray(o.sh)||o.sh.length!==DEF.length)delete o.sh;cfg={...STD,...o}}$('hide').checked=!!store('omi-hide');const l=store('omi-len');if(l!=null)$('len').value=l;if(d&&d.G&&d.G.ver===3){G=d.G;hist=d.hist||[]}drawSetup();if(G&&d&&d.play)show(true);netBoot()}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>tut()?{setup,G:kept&&kept.G,hist:kept?kept.hist:[],play:false}:({setup,G,hist,play:!$('game').hidden}));
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
